@@ -1,9 +1,11 @@
 import { Link as LinkR } from 'react-router-dom';
 import styled from 'styled-components';
-import _default from '../../themes/default';
 
 export const Nav = styled.div`
-    background-color: ${({theme}) => theme.card_light};
+    background-color: ${({ theme }) => theme.card_light};
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid ${({ theme }) => theme.glass_border};
     height: 80px;
     display: flex;
     align-items: center;
@@ -12,9 +14,7 @@ export const Nav = styled.div`
     position: sticky;
     top: 0;
     z-index: 10;
-    @media (max-width: 960px) {
-        trastion: 0.8s all ease;
-    }
+    transition: all 0.3s ease-in-out;
 `;
 export const NavbarContainer = styled.div`
   display: flex;
@@ -42,6 +42,10 @@ export const Span = styled.div`
     padding: 0 4px;
     font-weight: bold;
     font-size: 18px;
+    background: ${({ theme }) => theme.gradient_primary};
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 `;
 export const NavItems = styled.ul`
     width: 100%;
@@ -61,14 +65,36 @@ export const NavLink = styled.a`
     color: ${({ theme }) => theme.text_primary};
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s ease-in-out;
+    transition: all 0.3s ease-in-out;
     text-decoration: none;
-    :hover {
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: ${({ theme }) => theme.gradient_primary};
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    &:hover {
       color: ${({ theme }) => theme.primary};
     }
 
+    &:hover::after {
+      width: 100%;
+    }
+
     &.active {
-      border-bottom: 2px solid ${({ theme }) => theme.primary};
+      color: ${({ theme }) => theme.primary};
+      &::after {
+        width: 100%;
+      }
     }
 `;
 
@@ -79,17 +105,19 @@ export const GitHubButton = styled.a`
   display: flex;
   align-items: center;
   height: 70%;
-  border-radius: 20px;
+  border-radius: 50px;
   color: ${({ theme }) => theme.primary};
   cursor: pointer;
   padding: 0 20px;
   font-weight: 500;
   text-decoration: none;
   font-size: 16px;
-  transition: all 0.6s ease-in-out;
+  transition: all 0.3s ease-in-out;
     :hover {
-      background: ${({ theme }) => theme.primary};
-      color: ${({ theme }) => theme.white};     
+      background: ${({ theme }) => theme.gradient_primary};
+      border-color: transparent;
+      color: ${({ theme }) => theme.white};
+      box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
     }
     @media screen and (max-width: 768px) { 
     font-size: 14px;
@@ -133,14 +161,16 @@ export const MobileMenu = styled.div`
     right: 0;
     width: 100%;
     padding: 12px 40px 24px 40px;
-    background: ${({ theme }) => theme.card_light+99};
-    transition: all 0.6s ease-in-out;
+    background: ${({ theme }) => theme.card_light};
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid ${({ theme }) => theme.glass_border};
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     transform: ${({ isOpen }) => (isOpen ? 'translateY(0)' : 'translateY(-100%)')};
     border-radius: 0 0 20px 20px;
-    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     opacity: ${({ isOpen }) => (isOpen ? '100%' : '0')};
     z-index: ${({ isOpen }) => (isOpen ? '1000' : '-1000')};
-
 `
 
 export const MobileMenuItems = styled.ul`
@@ -175,14 +205,14 @@ export const MobileMenuButton = styled.a`
   display: flex;
   align-items: center;
   height: 70%;
-  border-radius: 20px;
+  border-radius: 50px;
   color: ${({ theme }) => theme.primary};
   cursor: pointer;
   padding: 0 20px;
   font-weight: 500;
   text-decoration: none;
   font-size: 16px;
-  transition: all 0.6s ease-in-out;
+  transition: all 0.3s ease-in-out;
 
   :hover {
     background: ${({ theme }) => theme.primary};
@@ -190,7 +220,7 @@ export const MobileMenuButton = styled.a`
   }
 `;
 
-export  const MobileLink = styled.a`
+export const MobileLink = styled.a`
   color: ${({ theme }) => theme.text_primary};
   font-weight: 500;
   cursor: pointer;

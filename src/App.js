@@ -1,11 +1,10 @@
 import { ThemeProvider } from "styled-components";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { darkTheme, lightTheme } from './utils/Themes.js'
 import Navbar from "./components/Navbar";
 import './App.css';
 import { BrowserRouter as Router } from 'react-router-dom';
 import HeroSection from "./components/HeroSection";
-import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
@@ -14,10 +13,6 @@ import Experience from "./components/Experience";
 import Education from "./components/Education";
 import ProjectDetails from "./components/ProjectDetails";
 import styled from "styled-components";
-import ReactGA from 'react-ga';
-
-const TRACKING_ID = "G-W9XDEDT2BF"; // OUR_TRACKING_ID
-ReactGA.initialize(TRACKING_ID);
 
 const Body = styled.div`
   background-color: ${({ theme }) => theme.bg};
@@ -26,19 +21,20 @@ const Body = styled.div`
 `
 
 const Wrapper = styled.div`
-  background: linear-gradient(38.73deg, rgba(204, 0, 187, 0.15) 0%, rgba(201, 32, 184, 0) 50%), linear-gradient(141.27deg, rgba(0, 70, 209, 0) 50%, rgba(0, 70, 209, 0.15) 100%);
+  background: linear-gradient(38.73deg, rgba(108, 99, 255, 0.08) 0%, rgba(108, 99, 255, 0) 50%), 
+              linear-gradient(141.27deg, rgba(0, 212, 170, 0) 50%, rgba(0, 212, 170, 0.08) 100%);
   width: 100%;
-  clip-path: polygon(0 0, 100% 0, 100% 100%,30% 98%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 98%, 0 100%);
 `
 const WrapperFooter = styled.div`
-  background: linear-gradient(38.73deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0,0.125) 100%), linear-gradient(141.27deg, rgba(0, 70, 209, 0) 50%, rgba(0, 0, 0, 0.5) 100%);
+  background: linear-gradient(38.73deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.1) 100%), 
+              linear-gradient(141.27deg, rgba(108, 99, 255, 0) 50%, rgba(0, 212, 170, 0.05) 100%);
   width: 100%;
   clip-path: polygon(38% 0, 66% 9%, 100% 0, 100% 70%, 100% 100%, 0 100%, 0% 70%, 0 10%);
 `
 function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode] = useState(true);
   const [openModal, setOpenModal] = useState({ state: false, project: null });
-  // console.log(openModal)
   return (
     <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
       <Router >
@@ -53,9 +49,9 @@ function App() {
           <Wrapper>
             <Education />
             <Contact />
-          <WrapperFooter>
-          <Footer />
-          </WrapperFooter>
+            <WrapperFooter>
+              <Footer />
+            </WrapperFooter>
           </Wrapper>
           {openModal.state &&
             <ProjectDetails openModal={openModal} setOpenModal={setOpenModal} />

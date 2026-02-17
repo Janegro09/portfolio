@@ -1,17 +1,16 @@
 import styled from 'styled-components';
 import FacebookIcon from '@mui/icons-material/Facebook';
-import TwitterIcon from '@mui/icons-material/Twitter';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import InstagramIcon from '@mui/icons-material/Instagram';
+import GitHubIcon from '@mui/icons-material/GitHub';
 import { Bio } from '../../data/constants';
 
 const FooterContainer = styled.div`
-  z-index:-1000;
+  z-index: -1000;
   width: 100%;
   padding: 2rem 0;
   display: flex;
   justify-content: center;
-  //background: linear-gradient(100.26deg, rgba(0, 102, 255, 0.05) 42.33%, rgba(150, 0, 225, 0.05) 127.07%);
 `;
 
 
@@ -27,9 +26,12 @@ const FooterWrapper = styled.footer`
 `;
 
 const Logo = styled.h1`
-  font-weight: 600;
+  font-weight: 700;
   font-size: 20px;
-  color: ${({ theme }) => theme.primary};
+  background: ${({ theme }) => theme.gradient_primary};
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 `;
 
 const Nav = styled.nav`
@@ -50,39 +52,52 @@ const Nav = styled.nav`
 `;
 
 const NavLink = styled.a`
-color: ${({ theme }) => theme.text_primary};
+  color: ${({ theme }) => theme.text_secondary};
   text-decoration: none;
-  font-size: 1.2rem;
-  transition: color 0.2s ease-in-out;
+  font-size: 1rem;
+  transition: all 0.3s ease-in-out;
   &:hover {
     color: ${({ theme }) => theme.primary};
+    transform: translateY(-2px);
   }
   @media (max-width: 768px) {
-    font-size: 1rem;
+    font-size: 0.9rem;
   }
 `;
 
 const SocialMediaIcons = styled.div`
   display: flex;
   margin-top: 1rem;
+  gap: 0.5rem;
 `;
 
 const SocialMediaIcon = styled.a`
-  display: inline-block;
-  margin: 0 1rem;
-  font-size: 1.5rem;
-  color: ${({ theme }) => theme.text_primary};
-  transition: color 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  color: ${({ theme }) => theme.text_secondary};
+  background: ${({ theme }) => theme.glass_bg};
+  border: 1px solid ${({ theme }) => theme.glass_border};
+  transition: all 0.3s ease-in-out;
   &:hover {
-    color: ${({ theme }) => theme.primary};
+    color: #fff;
+    background: ${({ theme }) => theme.gradient_primary};
+    border-color: transparent;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
   }
 `;
 
 const Copyright = styled.p`
   margin-top: 1.5rem;
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.soft2};
+  font-size: 0.85rem;
+  color: ${({ theme }) => theme.text_secondary};
   text-align: center;
+  opacity: 0.6;
 `;
 
 function Footer() {
@@ -98,13 +113,13 @@ function Footer() {
           <NavLink href="#education">Education</NavLink>
         </Nav>
         <SocialMediaIcons>
-          <SocialMediaIcon href={Bio.facebook} target="display"><FacebookIcon /></SocialMediaIcon>
-          <SocialMediaIcon href={Bio.twitter} target="display"><TwitterIcon /></SocialMediaIcon>
-          <SocialMediaIcon href={Bio.linkedin} target="display"><LinkedInIcon /></SocialMediaIcon>
-          <SocialMediaIcon href={Bio.insta} target="display"><InstagramIcon /></SocialMediaIcon>
+          <SocialMediaIcon href={Bio.github} target="_blank" rel="noopener noreferrer"><GitHubIcon /></SocialMediaIcon>
+          <SocialMediaIcon href={Bio.linkedin} target="_blank" rel="noopener noreferrer"><LinkedInIcon /></SocialMediaIcon>
+          <SocialMediaIcon href={Bio.facebook} target="_blank" rel="noopener noreferrer"><FacebookIcon /></SocialMediaIcon>
+          <SocialMediaIcon href={Bio.insta} target="_blank" rel="noopener noreferrer"><InstagramIcon /></SocialMediaIcon>
         </SocialMediaIcons>
         <Copyright>
-          &copy; 2023 Javier Sosa. All rights reserved.
+          &copy; {new Date().getFullYear()} Javier Sosa. All rights reserved.
         </Copyright>
 
       </FooterWrapper>

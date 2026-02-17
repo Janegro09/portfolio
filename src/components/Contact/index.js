@@ -1,9 +1,8 @@
 import React from 'react'
 import styled from 'styled-components'
-import { useRef, useEffect } from 'react';
+import { useRef } from 'react';
 import emailjs from '@emailjs/browser';
-import { Alert, Snackbar } from '@mui/material';
-import ReactGA from 'react-ga';
+import { Alert } from '@mui/material';
 
 const Container = styled.div`
 display: flex;
@@ -35,9 +34,12 @@ gap: 12px;
 const Title = styled.div`
 font-size: 42px;
 text-align: center;
-font-weight: 600;
+font-weight: 700;
 margin-top: 20px;
-  color: ${({ theme }) => theme.text_primary};
+  background: ${({ theme }) => theme.gradient_primary};
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   @media (max-width: 768px) {
       margin-top: 12px;
       font-size: 32px;
@@ -61,12 +63,21 @@ const ContactForm = styled.form`
   max-width: 600px;
   display: flex;
   flex-direction: column;
-  background-color: ${({ theme }) => theme.card};
+  background: ${({ theme }) => theme.glass_bg};
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid ${({ theme }) => theme.glass_border};
   padding: 32px;
-  border-radius: 16px;
-  box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
   margin-top: 28px;
-  gap: 12px;
+  gap: 16px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: rgba(108, 99, 255, 0.2);
+    box-shadow: 0 12px 40px rgba(108, 99, 255, 0.1);
+  }
 `
 
 const ContactTitle = styled.div`
@@ -78,29 +89,44 @@ const ContactTitle = styled.div`
 
 const ContactInput = styled.input`
   flex: 1;
-  background-color: transparent;
-  border: 1px solid ${({ theme }) => theme.text_secondary};
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid ${({ theme }) => theme.glass_border};
   outline: none;
-  font-size: 18px;
+  font-size: 16px;
   color: ${({ theme }) => theme.text_primary};
   border-radius: 12px;
-  padding: 12px 16px;
+  padding: 14px 16px;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
   &:focus {
-    border: 1px solid ${({ theme }) => theme.primary};
+    border-color: ${({ theme }) => theme.primary};
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+  }
+  &::placeholder {
+    color: ${({ theme }) => theme.text_secondary};
+    opacity: 0.6;
   }
 `
 
 const ContactInputMessage = styled.textarea`
   flex: 1;
-  background-color: transparent;
-  border: 1px solid ${({ theme }) => theme.text_secondary};
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid ${({ theme }) => theme.glass_border};
   outline: none;
-  font-size: 18px;
+  font-size: 16px;
   color: ${({ theme }) => theme.text_primary};
   border-radius: 12px;
-  padding: 12px 16px;
+  padding: 14px 16px;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  resize: vertical;
   &:focus {
-    border: 1px solid ${({ theme }) => theme.primary};
+    border-color: ${({ theme }) => theme.primary};
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+  }
+  &::placeholder {
+    color: ${({ theme }) => theme.text_secondary};
+    opacity: 0.6;
   }
 `
 
@@ -108,39 +134,38 @@ const ContactButton = styled.input`
   width: 100%;
   text-decoration: none;
   text-align: center;
-  background: hsla(271, 100%, 50%, 1);
-  background: linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-  background: -moz-linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-  background: -webkit-linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-  padding: 13px 16px;
-  margin-top: 2px;
+  background: linear-gradient(135deg, #6c63ff 0%, #00d4aa 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+  padding: 14px 16px;
+  margin-top: 4px;
   border-radius: 12px;
   border: none;
-  color: ${({ theme }) => theme.text_primary};
-  font-size: 18px;
+  color: #fff;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.5px;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 99, 255, 0.3);
+  }
 `
 
 
 
 const Contact = () => {
-  //hooks
   const [open, setOpen] = React.useState('hidden');
   const form = useRef();
-  // ReactGA.event({
-  //   category: NavItems.name,
-  //   action:"",
-  //   label:"",
-  //   value:""
-  // })
+
   const handleSubmit = (e) => {
     e.preventDefault();
     emailjs.sendForm('service_t24daip', 'template_vso1rkb', form.current, 'elqKDzU9D5iWKzLEk')
       .then((result) => {
         setOpen('visible');
-        console.log(result)
-        console.log("Enviado")
         form.current.reset();
       }, (error) => {
         console.log(error.text);
@@ -160,20 +185,21 @@ const Contact = () => {
           <ContactInputMessage required placeholder="Message" rows="4" name="message" />
           <ContactButton type="submit" value="Send" />
         </ContactForm>
-          <Alert 
-          variant="filled" 
+        <Alert
+          variant="filled"
           severity="success"
           closeText='x'
-          onClose={()=>setOpen('hidden')}
+          onClose={() => setOpen('hidden')}
           sx={{
             visibility: open,
-            zIndex:15555555,
-            display:'flex',
-            position:'fixed',
+            zIndex: 15555555,
+            display: 'flex',
+            position: 'fixed',
             bottom: 24,
             left: 24,
-            right: 'auto'}}
-            >Mail sent successfully!</Alert>
+            right: 'auto',
+            borderRadius: '12px'
+          }}>Mail sent successfully!</Alert>
       </Wrapper>
     </Container>
   )

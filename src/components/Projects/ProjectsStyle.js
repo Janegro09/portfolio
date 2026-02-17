@@ -1,8 +1,7 @@
 import styled from 'styled-components';
-import _default from '../../themes/default';
 
 export const Container = styled.div`
-    background: linear-gradient(343.07deg, rgba(132, 59, 206, 0.06) 5.71%, rgba(132, 59, 206, 0) 64.83%);
+    background: linear-gradient(180deg, rgba(108, 99, 255, 0.03) 0%, transparent 100%);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -28,11 +27,14 @@ export const Wrapper = styled.div`
 `;
 
 export const Title = styled.div`
-font-size: 42px;
-text-align: center;
-font-weight: 600;
-margin-top: 20px;
-  color: ${({ theme }) => theme.text_primary};
+  font-size: 42px;
+  text-align: center;
+  font-weight: 700;
+  margin-top: 20px;
+  background: ${({ theme }) => theme.gradient_primary};
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   @media (max-width: 768px) {
       margin-top: 12px;
       font-size: 32px;
@@ -52,12 +54,14 @@ export const Desc = styled.div`
 
 export const ToggleButtonGroup = styled.div`
     display: flex;
-    border: 1.5px solid ${({ theme }) => theme.primary};
+    border: 1.5px solid ${({ theme }) => theme.glass_border};
     color: ${({ theme }) => theme.primary};
     font-size: 16px;
     border-radius: 12px;
     font-weight: 500;
     margin: 22px 0px;
+    background: ${({ theme }) => theme.glass_bg};
+    backdrop-filter: blur(8px);
     @media (max-width: 768px) {
         font-size: 12px;
     }
@@ -67,13 +71,15 @@ export const ToggleButton = styled.div`
     padding: 8px 18px;
     border-radius: 6px;
     cursor: pointer;
+    transition: all 0.3s ease;
     ${({ active, theme }) =>
         active && `
-    background: ${theme.primary + 20};
+    background: rgba(108, 99, 255, 0.15);
+    color: #6c63ff;
     `
     }
     &:hover {
-        background: ${({ theme }) => theme.primary + 8};
+        background: rgba(108, 99, 255, 0.08);
     }
     @media (max-width: 768px) {
         padding: 6px 8px;
@@ -82,7 +88,7 @@ export const ToggleButton = styled.div`
 `
 export const Divider = styled.div`
     width: 1.5px;
-    background: ${({ theme }) => theme.primary};
+    background: ${({ theme }) => theme.glass_border};
 `
 
 
@@ -92,14 +98,4 @@ export const CardContainer = styled.div`
     align-items: center;
     gap: 28px;
     flex-wrap: wrap;
-    // display: grid;
-    // grid-template-columns: repeat(3, 1fr);
-    // grid-gap: 32px;
-    // grid-auto-rows: minmax(100px, auto);
-    // @media (max-width: 960px) {
-    //     grid-template-columns: repeat(2, 1fr);
-    // }
-    // @media (max-width: 640px) {
-    //     grid-template-columns: repeat(1, 1fr);
-    // }
 `;

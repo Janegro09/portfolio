@@ -10,12 +10,12 @@ export const HeroContainer = styled.div`
   @media (max-width: 960px) {
     padding: 66px 16px;
   }
-  @media (max-width: 640) {
+  @media (max-width: 640px) {
     padding: 32px 16px;
   }
   z-index: 1;
-
   clip-path: polygon(0 0, 100% 0, 100% 100%, 70% 95%, 0 100%);
+  overflow: hidden;
 `;
 
 export const HeroBg = styled.div`
@@ -57,6 +57,7 @@ export const HeroInnerContainer = styled.div`
 export const HeroLeftContainer = styled.div`
   width: 100%;
   order: 1;
+  animation: fadeInUp 0.8s ease-out;
   @media (max-width: 960px) {
     order: 2;
     margin-bottom: 30px;
@@ -80,6 +81,7 @@ export const HeroRightContainer = styled.div`
   order: 2;
   justify-content: end;
   gap: 12px;
+  animation: fadeInUp 1s ease-out 0.2s both;
   @media (max-width: 960px) {
     order: 1;
     justify-content: center;
@@ -99,7 +101,19 @@ export const Img = styled.img`
   max-width: 400px;
   max-height: 400px;
   border-radius: 50%;
-  border: 2px solid ${({ theme }) => theme.primary};
+  border: 3px solid transparent;
+  background-image: linear-gradient(${({ theme }) => theme.card_light}, ${({ theme }) => theme.card_light}), 
+                     linear-gradient(135deg, #6c63ff, #00d4aa, #6c63ff);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  animation: borderGlow 4s ease-in-out infinite;
+  box-shadow: 0 0 40px rgba(108, 99, 255, 0.2), 0 0 80px rgba(0, 212, 170, 0.1);
+  transition: all 0.4s ease;
+
+  &:hover {
+    box-shadow: 0 0 60px rgba(108, 99, 255, 0.35), 0 0 100px rgba(0, 212, 170, 0.2);
+    transform: scale(1.02);
+  }
 
   @media (max-width: 768px) {
     max-width: 400px;
@@ -113,10 +127,11 @@ export const Img = styled.img`
 `;
 
 export const Title = styled.div`
-  font-weight: 700;
+  font-weight: 800;
   font-size: 50px;
   color: ${({ theme }) => theme.text_primary};
   line-height: 68px;
+  letter-spacing: -0.02em;
   @media (max-width: 960px) {
     text-align: center;
   }
@@ -146,15 +161,19 @@ export const TextLoop = styled.div`
 `;
 
 export const Span = styled.span`
-  color: ${({ theme }) => theme.primary};
+  background: ${({ theme }) => theme.gradient_primary};
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   cursor: pointer;
 `;
 
 export const SubTitle = styled.div`
-  font-size: 20px;
+  font-size: 18px;
   line-height: 32px;
   margin-bottom: 42px;
-  color: ${({ theme }) => theme.text_primary + 95};
+  color: ${({ theme }) => theme.text_secondary};
+  max-width: 500px;
 
   @media (max-width: 960px) {
     text-align: center;
@@ -162,7 +181,7 @@ export const SubTitle = styled.div`
 
   @media (max-width: 640px) {
     font-size: 16px;
-    line-height: 32px;
+    line-height: 28px;
   }
 `;
 
@@ -175,29 +194,59 @@ export const ResumeButton = styled.a`
     max-width: 300px;
     text-align: center;
     padding: 16px 0;
-    color:${({ theme }) => theme.white};
-    border-radius: 20px;
+    color: #fff;
+    border-radius: 50px;
     cursor: pointer;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 600;
-    transition: all 0.2s ease-in-out !important;
-    background: hsla(271, 100%, 50%, 1);
-    background: linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-    background: -moz-linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-    background: -webkit-linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-    box-shadow:  20px 20px 60px #1F2634,
-    -20px -20px 60px #1F2634;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease-in-out;
+    background: linear-gradient(135deg, #6c63ff 0%, #00d4aa 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+    box-shadow: 0 4px 20px rgba(108, 99, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s ease;
+    }
+
     &:hover {
-        transform: scale(1.05);
-    transition: all 0.4s ease-in-out;
-    box-shadow:  20px 20px 60px #1F2634,
-    filter: brightness(1);
-    }    
-    
-    
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(108, 99, 255, 0.45);
+    }
+
+    &:hover::before {
+      left: 100%;
+    }
+
     @media (max-width: 640px) {
         padding: 12px 0;
-        font-size: 18px;
+        font-size: 16px;
     } 
+`;
 
+export const SocialMediaIcons = styled.div`
+  display: flex;
+  margin-top: 1rem;
+`;
+
+export const SocialMediaIcon = styled.a`
+  display: inline-block;
+  margin: 0 1rem;
+  font-size: 1.5rem;
+  color: ${({ theme }) => theme.text_primary};
+  transition: all 0.3s ease-in-out;
+  &:hover {
+    color: ${({ theme }) => theme.primary};
+    transform: translateY(-3px);
+  }
 `;
