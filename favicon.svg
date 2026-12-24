@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#09090b" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#27272a" stroke-width="2" />
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    font-family="JetBrains Mono, ui-monospace, monospace"
+    font-weight="600"
+    font-size="24"
+    fill="#f4f4f5"
+    letter-spacing="-1"
+  >
+    JS
+  </text>
+  <circle cx="50" cy="16" r="3.5" fill="#38bdf8" />
+</svg>
