@@ -29,4 +29,4 @@ npm run deploy
 ## Configuración de datos
 
 Todo el contenido del sitio está centralizado en [`src/data/portfolio.ts`](src/data/portfolio.ts).
-Buscá los marcadores `TODO_` para completar los enlaces o datos pendientes (`TODO_EMAIL`, `TODO_EMBROLLITOS_REPO_URL`, `TODO_TPI_REPO_URL`).
+Buscá los marcadores `TODO_` para completar los enlaces o datos pendientes (`TODO_EMBROLLITOS_REPO_URL`, `TODO_TPI_REPO_URL`).

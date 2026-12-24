@@ -52,8 +52,7 @@ export const PROFILE = {
   links: {
     github: 'https://github.com/janegro09',
     linkedin: 'https://www.linkedin.com/in/javier-sosa-16086b174/',
-    // Reemplazar con tu casilla real antes de publicar
-    email: 'TODO_EMAIL',
+    email: 'javiersosa@frba.utn.edu.ar',
   },
 } as const;
 
